@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173D2C">
+  <title>Zones d'intervention | Eco Curage Urgence</title>
+  <meta name="description" content="Eco Curage Urgence intervient à Paris 16e, Neuilly, Boulogne, Levallois et tout l'Ouest parisien. Délai 45 min, 7j/7 — Appelez le 07 43 54 06 74.">
+  <link rel="canonical" href="https://[DOMAINE]/zones-intervention.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;600;700;800&family=Spline+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="assets/js/main.js" defer></script>
+  <style>
+    /* Scoped uniquement body.page-zones-intervention */
+    body.page-zones-intervention .delay-map {
+      grid-column: 1 / -1;
+      background: var(--c-primary-50);
+      border: 1px solid var(--c-line);
+      border-radius: var(--r-md);
+      padding: var(--sp-5);
+      text-align: center;
+    }
+    body.page-zones-intervention .delay-map .delay-ring {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-2);
+      margin: 0 var(--sp-3);
+    }
+    body.page-zones-intervention .delay-map .ring-label {
+      font-family: var(--font-head);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      color: var(--c-dark);
+    }
+    body.page-zones-intervention .delay-map .ring-sub {
+      font-size: var(--fs-sm);
+      color: var(--c-muted);
+    }
+    body.page-zones-intervention .delay-map .ring-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.page-zones-intervention .delay-map .ring-icon.r1 {
+      background: var(--c-accent);
+    }
+    body.page-zones-intervention .delay-map .ring-icon.r2 {
+      background: var(--c-primary-200);
+    }
+    body.page-zones-intervention .delay-map .ring-icon.r3 {
+      background: var(--c-primary-100);
+    }
+    body.page-zones-intervention .delay-rings {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--sp-5);
+      margin-top: var(--sp-4);
+    }
+    body.page-zones-intervention .zone-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--fs-sm);
+    }
+    body.page-zones-intervention .zone-table th {
+      background: var(--c-primary);
+      color: #fff;
+      text-align: left;
+      padding: .65rem 1rem;
+      font-family: var(--font-head);
+      font-weight: 600;
+    }
+    body.page-zones-intervention .zone-table td {
+      padding: .55rem 1rem;
+      border-bottom: 1px solid var(--c-line);
+      color: var(--c-ink);
+    }
+    body.page-zones-intervention .zone-table tr:nth-child(even) td {
+      background: var(--c-primary-50);
+    }
+    body.page-zones-intervention .zone-table .badge-delay {
+      display: inline-block;
+      background: var(--c-accent);
+      color: var(--c-dark);
+      font-weight: 700;
+      border-radius: var(--r-pill);
+      padding: .15rem .65rem;
+      font-size: var(--fs-xs);
+    }
+    body.page-zones-intervention .zone-table .badge-delay.slow {
+      background: var(--c-primary-100);
+      color: var(--c-primary-700);
+    }
+    @media (max-width: 640px) {
+      body.page-zones-intervention .zone-table th,
+      body.page-zones-intervention .zone-table td {
+        padding: .45rem .6rem;
+      }
+    }
+  </style>
+</head>
+<body class="page-zones-intervention">
+
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="brand" href="index.html" aria-label="Eco Curage Urgence, accueil">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#173D2C"/><path d="M44 16c0 14-8 24-22 26 0-14 8-24 22-26z" fill="#3E9B6D"/><path d="M48 14c2 12-3 22-14 26 1-12 6-21 14-26z" fill="#B7E04B"/><path d="M20 46c4-10 12-17 24-21" fill="none" stroke="#F6F8F3" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span class="brand-name">Eco Curage <span>Urgence</span><span class="brand-sub">Paris 16e · Ouest parisien</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Accueil</a>
+        <a href="nos-services.html">Services</a>
+        <a href="hydrocurage.html">Hydrocurage</a>
+        <a href="debouchage-canalisation.html">Débouchage</a>
+        <a href="curage-canalisation.html">Curage</a>
+        <a href="urgence-assainissement.html">Urgence</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="zones-intervention.html" class="active" aria-current="page">Zones</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-call" href="tel:0743540674" aria-label="Appeler le 07 43 54 06 74">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span class="btn-tel-txt">07 43 54 06 74</span>
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Ouvrir le menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Accueil</a>
+  <a href="nos-services.html">Services</a>
+  <a href="hydrocurage.html">Hydrocurage</a>
+  <a href="debouchage-canalisation.html">Débouchage</a>
+  <a href="curage-canalisation.html">Curage</a>
+  <a href="urgence-assainissement.html">Urgence</a>
+  <a href="tarifs.html">Tarifs</a>
+  <a href="zones-intervention.html" class="active" aria-current="page">Zones</a>
+  <a href="contact.html">Contact</a>
+  <a class="btn btn-call" href="tel:0743540674" style="justify-content:center">Appeler le 07 43 54 06 74</a>
+</div>
+
+<main id="main">
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="index.html">Accueil</a></li>
+          <li><span aria-current="page">Zones d'intervention</span></li>
+        </ol>
+      </nav>
+      <h1>Zones d'intervention</h1>
+      <p>Curage, hydrocurage et débouchage d'urgence à Paris 16e et dans tout l'Ouest parisien — délai d'intervention parmi les plus rapides du secteur.</p>
+      <div class="hero__actions">
+        <a class="btn btn-call btn-lg" href="tel:0743540674">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          07 43 54 06 74
+        </a>
+        <a class="btn btn-ghost" href="contact.html">Demander un devis</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REASSURANCE -->
+  <section class="reassure">
+    <div class="container">
+      <div class="reassure__grid reveal-stagger">
+        <div class="reassure__item">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </span>
+          <div><strong>Délai 45 min</strong><span>Paris 16e et proches banlieues</span></div>
+        </div>
+        <div class="reassure__item">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <div><strong>7 jours / 7</strong><span>Samedi, dimanche et jours fériés</span></div>
+        </div>
+        <div class="reassure__item">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div><strong>30+ communes</strong><span>Hauts-de-Seine, Yvelines, IDF</span></div>
+        </div>
+        <div class="reassure__item">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <div><strong>Devis gratuit</strong><span>Tarif fixé avant intervention</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZONE PRINCIPALE PARIS 16e -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="split">
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">Zone principale</span>
+            <h2>Paris 16e — notre quartier de base</h2>
+            <p class="lead">Basés au 15 avenue Victor Hugo, nos techniciens couvrent en priorité le 16e arrondissement et ses environs immédiats.</p>
+          </div>
+          <ul class="ticklist">
+            <li>Passy, La Muette, Auteuil, Porte Maillot</li>
+            <li>Trocadéro, Chaillot, Avenue Foch</li>
+            <li>Victor Hugo, Kleber, Iéna, Boissière</li>
+            <li>Saint-Cloud (pont, rive droite)</li>
+            <li>Bois de Boulogne et abords</li>
+          </ul>
+          <div class="badges" style="margin-top:var(--sp-4)">
+            <span class="chip chip--accent">Délai : 30–45 min</span>
+            <span class="chip">Toutes urgences</span>
+            <span class="chip">7j/7 · 24h/24</span>
+          </div>
+          <div style="margin-top:var(--sp-4)">
+            <a class="btn btn-primary" href="tel:0743540674">Appeler maintenant</a>
+          </div>
+        </div>
+        <div>
+          <div class="media-frame media-frame--wide">
+            <img src="assets/images/intervention.jpg" alt="Technicien Eco Curage Urgence en intervention hydrocurage Paris 16e" loading="lazy">
+            <span class="tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Paris 16e — Zone prioritaire
+            </span>
+            <span class="media-deco media-deco--tr"><b>45</b><span>min max</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRILLE ZONES COMPLÈTE -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Secteurs couverts</span>
+        <h2>Toutes nos zones d'intervention</h2>
+        <p>Eco Curage Urgence intervient sur l'ensemble de l'Ouest parisien et de la petite couronne. Voici les communes et arrondissements couverts.</p>
+      </div>
+      <div class="zones-grid reveal-stagger">
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Paris 16e
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Paris 15e
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Paris 17e
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Paris 8e
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Neuilly-sur-Seine
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Boulogne-Billancourt
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Levallois-Perret
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Issy-les-Moulineaux
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Suresnes
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Puteaux
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Courbevoie
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Saint-Cloud
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Rueil-Malmaison
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Nanterre
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Vanves
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Malakoff
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Meudon
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Clichy
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Colombes
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Versailles
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Le Chesnay
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Garches
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Vaucresson
+        </span>
+        <span class="zone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Marnes-la-Coquette
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÉLAIS PAR ZONE -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Délais d'intervention</span>
+        <h2>Qui est couvert en combien de temps ?</h2>
+        <p>Nos techniciens partent de Paris 16e. Le délai estimé dépend de votre localisation et du trafic.</p>
+      </div>
+      <div class="delay-map reveal" style="margin-top:var(--sp-5)">
+        <div class="delay-rings">
+          <div class="delay-ring">
+            <div class="ring-icon r1">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#173D2C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <span class="ring-label">30–45 min</span>
+            <span class="ring-sub">Paris 16e, 15e, 17e, 8e<br>Neuilly, Levallois, Boulogne</span>
+          </div>
+          <div class="delay-ring">
+            <div class="ring-icon r2">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2a6749" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            </div>
+            <span class="ring-label">45–75 min</span>
+            <span class="ring-sub">Suresnes, Puteaux, Issy<br>Saint-Cloud, Rueil, Clichy</span>
+          </div>
+          <div class="delay-ring">
+            <div class="ring-icon r3">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#347f5a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <span class="ring-label">75–120 min</span>
+            <span class="ring-sub">Versailles, Nanterre, Colombes<br>Meudon, Malakoff, Vanves</span>
+          </div>
+        </div>
+      </div>
+      <div class="stats reveal-stagger" style="margin-top:var(--sp-6)">
+        <div class="stat">
+          <span class="num"><span data-count="30">0</span><span class="suffix"> min</span></span>
+          <span class="label">délai minimum Paris 16e</span>
+        </div>
+        <div class="stat">
+          <span class="num"><span data-count="30">0</span><span class="suffix">+</span></span>
+          <span class="label">communes couvertes</span>
+        </div>
+        <div class="stat">
+          <span class="num"><span data-count="7">0</span><span class="suffix">j/7</span></span>
+          <span class="label">disponibilité permanente</span>
+        </div>
+        <div class="stat">
+          <span class="num"><span data-count="98" data-decimals="0">0</span><span class="suffix">%</span></span>
+          <span class="label">clients satisfaits</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE DÉTAIL PAR COMMUNE -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Tableau des délais</span>
+        <h2>Délais par commune</h2>
+        <p>Estimations en conditions normales de circulation. Pour toute urgence, appelez directement le <a href="tel:0743540674" style="color:var(--c-primary);font-weight:600">07 43 54 06 74</a>.</p>
+      </div>
+      <div class="reveal" style="overflow-x:auto;margin-top:var(--sp-5)">
+        <table class="zone-table">
+          <thead>
+            <tr>
+              <th>Commune / Secteur</th>
+              <th>Département</th>
+              <th>Délai estimé</th>
+              <th>Services disponibles</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Paris 16e arrondissement</td>
+              <td>75</td>
+              <td><span class="badge-delay">30–45 min</span></td>
+              <td>Curage, hydrocurage, débouchage, urgence</td>
+            </tr>
+            <tr>
+              <td>Paris 15e arrondissement</td>
+              <td>75</td>
+              <td><span class="badge-delay">35–50 min</span></td>
+              <td>Curage, hydrocurage, débouchage, urgence</td>
+            </tr>
+            <tr>
+              <td>Paris 17e arrondissement</td>
+              <td>75</td>
+              <td><span class="badge-delay">35–50 min</span></td>
+              <td>Curage, hydrocurage, débouchage, urgence</td>
+            </tr>
+            <tr>
+              <td>Paris 8e arrondissement</td>
+              <td>75</td>
+              <td><span class="badge-delay">40–55 min</span></td>
+              <td>Curage, hydrocurage, débouchage</td>
+            </tr>
+            <tr>
+              <td>Neuilly-sur-Seine</td>
+              <td>92</td>
+              <td><span class="badge-delay">30–45 min</span></td>
+              <td>Curage, hydrocurage, débouchage, urgence</td>
+            </tr>
+            <tr>
+              <td>Boulogne-Billancourt</td>
+              <td>92</td>
+              <td><span class="badge-delay">35–50 min</span></td>
+              <td>Curage, hydrocurage, débouchage, urgence</td>
+            </tr>
+            <tr>
+              <td>Levallois-Perret</td>
+              <td>92</td>
+              <td><span class="badge-delay">40–55 min</span></td>
+              <td>Curage, hydrocurage, débouchage</td>
+            </tr>
+            <tr>
+              <td>Issy-les-Moulineaux</td>
+              <td>92</td>
+              <td><span class="badge-delay">45–60 min</span></td>
+              <td>Curage, hydrocurage, débouchage</td>
+            </tr>
+            <tr>
+              <td>Suresnes</td>
+              <td>92</td>
+              <td><span class="badge-delay">45–65 min</span></td>
+              <td>Curage, hydrocurage, débouchage</td>
+            </tr>
+            <tr>
+              <td>Puteaux</td>
+              <td>92</td>
+              <td><span class="badge-delay">45–65 min</span></td>
+              <td>Curage, hydrocurage, débouchage</td>
+            </tr>
+            <tr>
+              <td>Courbevoie</td>
+              <td>92</td>
+              <td><span class="badge-delay">45–65 min</span></td>
+              <td>Curage, hydrocurage</td>
+            </tr>
+            <tr>
+              <td>Saint-Cloud</td>
+              <td>92</td>
+              <td><span class="badge-delay">50–70 min</span></td>
+              <td>Curage, hydrocurage, débouchage</td>
+            </tr>
+            <tr>
+              <td>Rueil-Malmaison</td>
+              <td>92</td>
+              <td><span class="badge-delay slow">60–80 min</span></td>
+              <td>Curage, hydrocurage</td>
+            </tr>
+            <tr>
+              <td>Nanterre</td>
+              <td>92</td>
+              <td><span class="badge-delay slow">60–80 min</span></td>
+              <td>Curage, hydrocurage</td>
+            </tr>
+            <tr>
+              <td>Meudon</td>
+              <td>92</td>
+              <td><span class="badge-delay slow">60–80 min</span></td>
+              <td>Curage, hydrocurage</td>
+            </tr>
+            <tr>
+              <td>Clichy</td>
+              <td>92</td>
+              <td><span class="badge-delay slow">55–75 min</span></td>
+              <td>Curage, hydrocurage</td>
+            </tr>
+            <tr>
+              <td>Vanves / Malakoff</td>
+              <td>92</td>
+              <td><span class="badge-delay slow">60–80 min</span></td>
+              <td>Curage, hydrocurage</td>
+            </tr>
+            <tr>
+              <td>Versailles</td>
+              <td>78</td>
+              <td><span class="badge-delay slow">75–100 min</span></td>
+              <td>Curage, hydrocurage (sur RDV)</td>
+            </tr>
+            <tr>
+              <td>Colombes</td>
+              <td>92</td>
+              <td><span class="badge-delay slow">65–90 min</span></td>
+              <td>Curage, hydrocurage</td>
+            </tr>
+            <tr>
+              <td>Garches / Vaucresson</td>
+              <td>92</td>
+              <td><span class="badge-delay slow">55–75 min</span></td>
+              <td>Curage, hydrocurage</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS INTERVENTION -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Comment ça se passe</span>
+        <h2>Votre intervention en 4 étapes</h2>
+        <p>Du premier appel au rapport d'intervention, nous vous accompagnons à chaque étape avec transparence.</p>
+      </div>
+      <div class="process grid-4 reveal-stagger" style="margin-top:var(--sp-5)">
+        <div class="step">
+          <h3>Appel & diagnostic</h3>
+          <p>Vous nous décrivez le problème, nous identifions la nature de l'intervention et confirmons notre disponibilité.</p>
+        </div>
+        <div class="step">
+          <h3>Devis immédiat</h3>
+          <p>Tarif communiqué avant intervention — pas de surprise. Nous vous précisons le délai d'arrivée selon votre zone.</p>
+        </div>
+        <div class="step">
+          <h3>Intervention rapide</h3>
+          <p>Un technicien équipé (hydrocureur, caméra, produits éco) se déplace chez vous dans les délais annoncés.</p>
+        </div>
+        <div class="step">
+          <h3>Rapport & suivi</h3>
+          <p>Compte rendu d'intervention remis, conseils préventifs, garantie sur nos travaux. Tout est documenté.</p>
+        </div>
+      </div>
+      <div class="cta-actions" style="margin-top:var(--sp-5);justify-content:center">
+        <a class="btn btn-call btn-lg" href="tel:0743540674">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          07 43 54 06 74 — Appel immédiat
+        </a>
+        <a class="btn btn-ghost" href="contact.html">Demander un devis en ligne</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOS SERVICES SUR ZONE -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Prestations disponibles</span>
+        <h2>Services proposés dans toutes nos zones</h2>
+        <p>Que vous soyez à Paris 16e ou en banlieue Ouest, nos techniciens interviennent avec le même équipement et le même soin.</p>
+      </div>
+      <div class="grid grid-3 reveal-stagger" style="margin-top:var(--sp-5)">
+        <article class="card service-card">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16.5a4.5 4.5 0 0 1 0-9 4.5 4.5 0 0 1 9 0"/><path d="M20 12c0 4.4-3.6 8-8 8s-8-3.6-8-8"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+          </span>
+          <h3>Hydrocurage</h3>
+          <p>Nettoyage haute pression des canalisations bouchées ou encrassées. Efficace sur réseaux domestiques, copropriétés et réseaux industriels.</p>
+          <a class="more" href="hydrocurage.html">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+        </article>
+        <article class="card service-card">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+          </span>
+          <h3>Débouchage canalisation</h3>
+          <p>Intervention rapide sur évier, WC, baignoire, lavabo ou collecteur bouché. Furet électrique ou hydrocureur selon l'obstruction.</p>
+          <a class="more" href="debouchage-canalisation.html">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+        </article>
+        <article class="card service-card">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+          </span>
+          <h3>Curage canalisation</h3>
+          <p>Élimination des dépôts, graisses et sédiments accumulés sur les parois de vos canalisations. Réseau remis en état optimal.</p>
+          <a class="more" href="curage-canalisation.html">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+        </article>
+        <article class="card service-card">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2"/></svg>
+          </span>
+          <h3>Urgence assainissement</h3>
+          <p>Refoulement, odeurs de canalisation, inondation d'égout : intervention 7j/7 dans les meilleurs délais, quel que soit votre secteur.</p>
+          <a class="more" href="urgence-assainissement.html">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+        </article>
+        <article class="card service-card">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 9H14v1.5c0 .83.67 1.5 1.5 1.5"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8H3.5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 15H10v-1.5c0-.83-.67-1.5-1.5-1.5"/></svg>
+          </span>
+          <h3>Inspection caméra</h3>
+          <p>Diagnostic visuel de vos canalisations par caméra endoscopique. Localisation précise des obstructions, fissures ou contre-pentes.</p>
+          <a class="more" href="nos-services.html">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+        </article>
+        <article class="card service-card">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+          </span>
+          <h3>Entretien préventif</h3>
+          <p>Programme d'entretien périodique pour copropriétés, restaurants et collectivités. Contrats annuels adaptés à votre réseau.</p>
+          <a class="more" href="nos-services.html">En savoir plus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVIS / TEMOIGNAGES -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Avis clients</span>
+        <h2>Ce que disent nos clients dans l'Ouest parisien</h2>
+        <p>Des particuliers et professionnels de Paris 16e et des communes voisines nous font confiance chaque semaine.</p>
+      </div>
+      <div class="reviews reveal-stagger" style="margin-top:var(--sp-5)">
+        <div class="review">
+          <div class="stars" aria-label="5 étoiles sur 5">
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          </div>
+          <p>« Intervention en moins de 40 minutes pour un WC bouché dans notre appartement avenue Foch. Technicien très professionnel, propre et efficace. Je recommande vivement. »</p>
+          <div class="who">
+            <div class="avatar">MC</div>
+            <div><b>Marie-Claire D.</b><span>Paris 16e</span></div>
+          </div>
+        </div>
+        <div class="review">
+          <div class="stars" aria-label="5 étoiles sur 5">
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          </div>
+          <p>« Hydrocurage de nos canalisations de restaurant à Neuilly. Délai annoncé respecté, matériel de qualité, réseau remis en état. Contrat annuel signé dans la foulée. »</p>
+          <div class="who">
+            <div class="avatar">PL</div>
+            <div><b>Philippe L.</b><span>Neuilly-sur-Seine</span></div>
+          </div>
+        </div>
+        <div class="review">
+          <div class="stars" aria-label="5 étoiles sur 5">
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+            <svg viewBox="0 0 24 24" fill="#B7E04B" stroke="none" aria-hidden="true"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          </div>
+          <p>« Intervention dimanche matin pour un refoulement d'égout à Boulogne. Ils ont répondu immédiatement, sont arrivés en 55 minutes. Problème résolu proprement, prix honnête. »</p>
+          <div class="who">
+            <div class="avatar">SB</div>
+            <div><b>Sophie B.</b><span>Boulogne-Billancourt</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT AVEC DETAIL.JPG + FEATURES -->
+  <section class="section">
+    <div class="container">
+      <div class="split rev reveal">
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">Notre approche</span>
+            <h2>Une intervention rapide et respectueuse de l'environnement</h2>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--sp-4);margin-top:var(--sp-4)">
+            <div class="feature">
+              <span class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+              </span>
+              <div>
+                <h3>Produits éco-responsables</h3>
+                <p>Nous n'utilisons que des produits biodégradables homologués, sans impact sur les nappes phréatiques.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              </span>
+              <div>
+                <h3>Intervention soignée</h3>
+                <p>Bâches de protection, nettoyage systématique après intervention. Votre logement est rendu propre.</p>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+              <div>
+                <h3>Tarifs transparents</h3>
+                <p>Devis ferme avant intervention. Facturation sans mauvaise surprise — <a href="tarifs.html" style="color:var(--c-primary)">voir nos tarifs</a>.</p>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:var(--sp-5)">
+            <a class="btn btn-primary" href="tel:0743540674">Appeler le 07 43 54 06 74</a>
+          </div>
+        </div>
+        <div>
+          <div class="media-frame media-frame--tall">
+            <img src="assets/images/detail.jpg" alt="Détail de canalisation après curage — réseau propre et fonctionnel" loading="lazy">
+            <span class="tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Résultat garanti
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Questions fréquentes</span>
+        <h2>Zones d'intervention : vos questions</h2>
+      </div>
+      <div class="faq reveal" style="margin-top:var(--sp-5)">
+        <details open>
+          <summary>Intervenez-vous dans toute l'Île-de-France ou seulement l'Ouest parisien ?</summary>
+          <div class="faq-body">
+            <p>Notre zone principale couvre Paris 16e, les communes des Hauts-de-Seine (92) et une partie des Yvelines (78). Pour les secteurs plus éloignés (Est, Nord ou Sud de Paris), nous pouvons intervenir sur rendez-vous selon les disponibilités — appelez-nous au <a href="tel:0743540674">07 43 54 06 74</a> pour vérifier.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Comment connaître mon délai d'intervention exact ?</summary>
+          <div class="faq-body">
+            <p>Les délais indiqués dans notre tableau sont des estimations en conditions normales de circulation. Le délai réel dépend de l'heure et du trafic. Appelez-nous directement : nous vous confirmons immédiatement la disponibilité d'un technicien et le temps estimé d'arrivée.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Travaillez-vous le week-end et les jours fériés dans toutes vos zones ?</summary>
+          <div class="faq-body">
+            <p>Oui, nous sommes disponibles 7 jours sur 7 dans l'ensemble de notre zone de couverture, y compris les week-ends et jours fériés. Des majorations tarifaires peuvent s'appliquer hors heures ouvrées — un devis vous est systématiquement communiqué avant toute intervention.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Votre zone couvre-t-elle les copropriétés et immeubles de bureaux ?</summary>
+          <div class="faq-body">
+            <p>Absolument. Nous intervenons aussi bien pour des particuliers que pour des syndics, bailleurs, gestionnaires d'immeuble et entreprises. Pour les bâtiments tertiaires et copropriétés, nous proposons des contrats d'entretien préventif adaptés — <a href="contact.html">contactez-nous</a> pour un devis personnalisé.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band reveal">
+    <div>
+      <h2>Une urgence dans votre secteur ?</h2>
+      <p>Nos techniciens couvrent Paris 16e et l'Ouest parisien 7j/7. Appelez maintenant pour une intervention rapide.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-call btn-lg" href="tel:0743540674">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        07 43 54 06 74
+      </a>
+      <a class="btn btn-ghost" href="contact.html">Devis gratuit en ligne</a>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="index.html" aria-label="Eco Curage Urgence, accueil">
+          <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#3E9B6D"/><path d="M44 16c0 14-8 24-22 26 0-14 8-24 22-26z" fill="#173D2C"/><path d="M48 14c2 12-3 22-14 26 1-12 6-21 14-26z" fill="#B7E04B"/><path d="M20 46c4-10 12-17 24-21" fill="none" stroke="#F6F8F3" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span class="brand-name">Eco Curage <span>Urgence</span></span>
+        </a>
+        <p>Curage, hydrocurage, débouchage et assainissement d'urgence à Paris 16e et dans l'Ouest parisien. Une méthode écologique, des techniciens à votre écoute, 7j/7.</p>
+        <div class="footer-contact">
+          <a href="tel:0743540674"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 07 43 54 06 74</a>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 15 avenue Victor Hugo, 75116 Paris</span>
+          <a href="mailto:[EMAIL]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg> [EMAIL]</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Prestations</h4>
+        <ul>
+          <li><a href="nos-services.html">Tous nos services</a></li>
+          <li><a href="hydrocurage.html">Hydrocurage</a></li>
+          <li><a href="debouchage-canalisation.html">Débouchage canalisation</a></li>
+          <li><a href="curage-canalisation.html">Curage canalisation</a></li>
+          <li><a href="urgence-assainissement.html">Urgence assainissement</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="tarifs.html">Tarifs</a></li>
+          <li><a href="zones-intervention.html">Zones d'intervention</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Urgence 7j/7</h4>
+        <p style="color:#9fb6a6;font-size:.92rem;margin-bottom:1rem">Une canalisation bouchée ? Un refoulement ? Appelez maintenant, nous intervenons rapidement.</p>
+        <a class="btn btn-call btn-block" href="tel:0743540674">07 43 54 06 74</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> Eco Curage Urgence — Responsable de publication : Stéphane Moebs · SIRET 106 403 538 00015</p>
+      <p><a href="mentions-legales.html">Mentions légales</a> · Site : <a href="https://[DOMAINE]">[DOMAINE]</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="call-bar" aria-hidden="false">
+  <a class="btn btn-call" href="tel:0743540674">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Appeler — 07 43 54 06 74
+  </a>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Eco Curage Urgence",
+  "image": "https://[DOMAINE]/assets/images/hero.jpg",
+  "url": "https://[DOMAINE]",
+  "telephone": "+33743540674",
+  "email": "[EMAIL]",
+  "priceRange": "€€",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "15 avenue Victor Hugo",
+    "addressLocality": "Paris",
+    "postalCode": "75116",
+    "addressCountry": "FR"
+  },
+  "areaServed": ["Paris 16e", "Ouest parisien", "Neuilly-sur-Seine", "Boulogne-Billancourt", "Levallois-Perret"],
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    "opens": "00:00",
+    "closes": "23:59"
+  }
+}
+</script>
+
+</body>
+</html>

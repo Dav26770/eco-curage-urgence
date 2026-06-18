@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Eco Curage Urgence">
+  <rect width="64" height="64" rx="16" fill="#173D2C"/>
+  <path d="M44 16c0 14-8 24-22 26 0-14 8-24 22-26z" fill="#3E9B6D"/>
+  <path d="M48 14c2 12-3 22-14 26 1-12 6-21 14-26z" fill="#B7E04B"/>
+  <path d="M20 46c4-10 12-17 24-21" fill="none" stroke="#F6F8F3" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="20" cy="46" r="3" fill="#F6F8F3"/>
+</svg>
